@@ -1,0 +1,11 @@
+# Install PyTorch FIRST with GPU support (see README step 4), then:  pip install -r requirements.txt
+ultralytics==8.4.211
+lap==0.5.14
+opencv-python==5.0.0.93
+numpy==2.5.4
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+psycopg[binary]==3.3.9
+psycopg-pool==3.3.3
+PyYAML==6.0.3
+httpx==0.28.1

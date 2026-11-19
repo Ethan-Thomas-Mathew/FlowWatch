@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+html, body, #root { height: 100%; }
+body { font-family: "Inter", "Segoe UI", system-ui, sans-serif; color: #e2e8f0; }
+
+/* darker OpenStreetMap tiles so the coloured overlays stand out on a screen share */
+.dark-tiles .leaflet-tile-pane { filter: brightness(0.62) invert(1) contrast(2.6) hue-rotate(200deg) saturate(0.25) brightness(0.75); }
+.leaflet-container { background: #0b1220; font-family: inherit; }
+.leaflet-tooltip.fw-label {
+  background: rgba(2, 6, 23, 0.85); color: #f1f5f9; border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 6px; padding: 2px 6px; font-size: 11px; font-weight: 600; box-shadow: none;
+}
+.leaflet-tooltip.fw-label::before { display: none; }
+.led { font-family: "Consolas", "Courier New", monospace; letter-spacing: 0.08em; }
+.scroll-thin::-webkit-scrollbar { width: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }

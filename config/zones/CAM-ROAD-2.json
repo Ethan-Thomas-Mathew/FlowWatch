@@ -1,0 +1,44 @@
+{
+ "count_lines": [
+  {
+   "name": "north-east arm",
+   "points": [
+    [
+     900,
+     150
+    ],
+    [
+     1080,
+     150
+    ]
+   ]
+  },
+  {
+   "name": "south-west arm",
+   "points": [
+    [
+     140,
+     540
+    ],
+    [
+     270,
+     690
+    ]
+   ]
+  },
+  {
+   "name": "south arm",
+   "points": [
+    [
+     380,
+     690
+    ],
+    [
+     1010,
+     690
+    ]
+   ]
+  }
+ ],
+ "view_zone": []
+}

@@ -1,0 +1,17 @@
+# PostgreSQL 16 + PostGIS in Docker (option A in the README).
+# Start:  docker compose up -d        Stop:  docker compose down
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: flowwatch-db
+    environment:
+      POSTGRES_USER: flowwatch
+      POSTGRES_PASSWORD: flowwatch
+      POSTGRES_DB: flowwatch
+    ports:
+      - "5432:5432"
+    volumes:
+      - flowwatch-data:/var/lib/postgresql/data
+    restart: unless-stopped
+volumes:
+  flowwatch-data:

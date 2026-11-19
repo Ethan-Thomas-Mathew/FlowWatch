@@ -1,0 +1,88 @@
+# ---------------------------------------------------------------
+# CAMERAS  (read by the vision worker)
+# Every frame is resized to 1280 x 720 before analysis, so all the
+# shapes in config/zones/*.json are in 1280 x 720 pixel coordinates.
+# Draw or edit those shapes with:  python tools/draw_zones.py CAM-ID
+# ---------------------------------------------------------------
+
+frame_width: 1280
+frame_height: 720
+
+# Where the fake IP cameras live (MediaMTX, see streams/mediamtx.yml)
+rtsp_base: rtsp://127.0.0.1:8554
+
+# Where the vision worker sends its small JSON events
+backend_url: http://127.0.0.1:8000
+
+# Port where the worker serves the annotated camera video for the dashboard
+preview_port: 8001
+
+cameras:
+  - id: CAM-ROAD-1
+    name: Gate 1 access road
+    type: traffic            # traffic | parking | queue
+    target: ROAD-G1          # which road / lot / stop in venue.yaml this camera watches
+    stream: cam-road-1       # RTSP path -> rtsp://127.0.0.1:8554/cam-road-1
+    file: media/CAM-ROAD-1.mp4   # used when source is "file" or RTSP fails
+    source: rtsp             # rtsp | file
+    model: yolo11n.pt        # standard YOLO (COCO classes)
+    imgsz: 960
+    detect_fps: 10
+
+  - id: CAM-ROAD-2
+    name: Gate 2 roundabout
+    type: traffic
+    target: ROAD-G2
+    stream: cam-road-2
+    file: media/CAM-ROAD-2.mp4
+    source: rtsp
+    model: yolo11s.pt        # small model: cars are far away in this drone shot
+    imgsz: 1280
+    detect_fps: 8
+
+  - id: CAM-ROAD-3
+    name: Highway approach (optional)
+    type: traffic
+    target: ROAD-HWY
+    stream: cam-road-3
+    file: media/CAM-ROAD-3.mp4
+    source: rtsp
+    model: yolo11n.pt
+    imgsz: 960
+    detect_fps: 8
+    enabled: true            # set to false to save GPU
+
+  - id: CAM-LOT-A
+    name: Parking Lot A
+    type: parking
+    target: LOT-A
+    stream: cam-lot-a
+    file: media/CAM-LOT-A.mp4
+    source: rtsp
+    model: yolo11n-obb.pt    # AERIAL YOLO (trained on DOTA top-down images)
+    imgsz: 1280
+    detect_fps: 2            # parked cars move slowly, 2 checks per second is plenty
+    stabilize: true          # drone drifts a little; align each frame to the reference
+
+  - id: CAM-LOT-B
+    name: Parking Lot B
+    type: parking
+    target: LOT-B
+    stream: cam-lot-b
+    file: media/CAM-LOT-B.mp4
+    source: rtsp
+    model: yolo11n-obb.pt
+    imgsz: 1280
+    detect_fps: 2
+    stabilize: true
+
+  - id: CAM-STOP-1
+    name: Shuttle Stop 1 queue
+    type: queue
+    target: STOP-1
+    stream: cam-stop-1
+    file: media/CAM-STOP-1.mp4
+    source: rtsp
+    model: yolo11n.pt
+    imgsz: 960
+    detect_fps: 6

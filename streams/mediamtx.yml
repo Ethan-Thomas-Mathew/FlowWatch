@@ -1,0 +1,33 @@
+# ---------------------------------------------------------------
+# MediaMTX config: turns each video file into a looping RTSP camera.
+# Start it with streams\start_streams.bat (Windows).
+# Each camera is then at  rtsp://127.0.0.1:8554/<path>
+# You can test one in VLC: Media > Open Network Stream > rtsp://127.0.0.1:8554/cam-lot-a
+# ---------------------------------------------------------------
+logLevel: warn
+rtsp: yes
+rtspAddress: :8554
+rtmp: no
+hls: no
+webrtc: no
+srt: no
+
+paths:
+  cam-road-1:
+    runOnInit: ffmpeg -hide_banner -loglevel error -re -stream_loop -1 -i ../media/CAM-ROAD-1.mp4 -c copy -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/cam-road-1
+    runOnInitRestart: yes
+  cam-road-2:
+    runOnInit: ffmpeg -hide_banner -loglevel error -re -stream_loop -1 -i ../media/CAM-ROAD-2.mp4 -c copy -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/cam-road-2
+    runOnInitRestart: yes
+  cam-road-3:
+    runOnInit: ffmpeg -hide_banner -loglevel error -re -stream_loop -1 -i ../media/CAM-ROAD-3.mp4 -c copy -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/cam-road-3
+    runOnInitRestart: yes
+  cam-lot-a:
+    runOnInit: ffmpeg -hide_banner -loglevel error -re -stream_loop -1 -i ../media/CAM-LOT-A.mp4 -c copy -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/cam-lot-a
+    runOnInitRestart: yes
+  cam-lot-b:
+    runOnInit: ffmpeg -hide_banner -loglevel error -re -stream_loop -1 -i ../media/CAM-LOT-B.mp4 -c copy -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/cam-lot-b
+    runOnInitRestart: yes
+  cam-stop-1:
+    runOnInit: ffmpeg -hide_banner -loglevel error -re -stream_loop -1 -i ../media/CAM-STOP-1.mp4 -c copy -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/cam-stop-1
+    runOnInitRestart: yes
